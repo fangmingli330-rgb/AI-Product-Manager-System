@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 产品经理系统 — 系统介绍</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--surface:#111827;--card:#1a2236;
+  --accent:#6366f1;--accent2:#8b5cf6;--accent3:#06b6d4;
+  --text:#e2e8f0;--muted:#94a3b8;--success:#22c55e;--danger:#ef4444;--warn:#f59e0b;
+  --gradient:linear-gradient(135deg,#6366f1,#8b5cf6,#06b6d4);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* Slide container */
+.slide{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 40px;position:relative;overflow:hidden}
+.slide::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(99,102,241,.08),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(6,182,212,.06),transparent 50%);pointer-events:none}
+.slide-inner{max-width:1100px;width:100%;position:relative;z-index:1}
+
+/* Title slide */
+.title-slide .slide-inner{text-align:center}
+.title-slide h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15;margin-bottom:16px;letter-spacing:-.02em}
+.title-slide .subtitle{font-size:clamp(1.1rem,2vw,1.5rem);color:var(--muted);font-weight:500;margin-bottom:40px}
+.badge-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.badge{padding:8px 18px;border-radius:40px;font-size:.85rem;font-weight:600;border:1px solid rgba(99,102,241,.3);background:rgba(99,102,241,.1);color:#a5b4fc}
+.badge.cyan{border-color:rgba(6,182,212,.3);background:rgba(6,182,212,.1);color:#67e8f9}
+.badge.green{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.1);color:#86efac}
+
+/* Section headers */
+.slide h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:32px;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.slide h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:12px}
+
+/* Cards grid */
+.cards{display:grid;gap:20px}
+.cards-2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.cards-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:28px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.card-icon{font-size:2rem;margin-bottom:14px;display:block}
+.card p,.card li{color:var(--muted);line-height:1.65;font-size:.95rem}
+.card ul{padding-left:20px;list-style:none}
+.card ul li::before{content:'→ ';color:var(--accent)}
+
+/* Flow diagram */
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.flow-step{background:var(--card);border:1px solid rgba(99,102,241,.2);border-radius:14px;padding:18px 22px;text-align:center;min-width:140px;position:relative}
+.flow-step .step-num{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.flow-step .step-title{font-weight:700;font-size:.95rem}
+.flow-step .step-desc{font-size:.8rem;color:var(--muted);margin-top:4px}
+.flow-arrow{font-size:1.5rem;color:var(--accent);padding:0 6px;flex-shrink:0}
+
+/* Table */
+.styled-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.9rem}
+.styled-table th{text-align:left;padding:12px 16px;background:rgba(99,102,241,.15);color:#a5b4fc;font-weight:700;border-bottom:2px solid rgba(99,102,241,.2)}
+.styled-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted)}
+.styled-table tr:hover td{background:rgba(99,102,241,.04)}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600}
+.tag-green{background:rgba(34,197,94,.15);color:#86efac}
+.tag-red{background:rgba(239,68,68,.15);color:#fca5a5}
+.tag-yellow{background:rgba(245,158,11,.15);color:#fcd34d}
+.tag-blue{background:rgba(99,102,241,.15);color:#a5b4fc}
+
+/* Status grid */
+.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.status-item{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--card);border-radius:12px;border:1px solid rgba(34,197,94,.15)}
+.status-check{font-size:1.3rem}
+.status-label{font-weight:600;font-size:.9rem}
+
+/* Nav dots */
+.nav{position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:100}
+.nav a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.15);display:block;transition:all .2s}
+.nav a:hover,.nav a.active{background:var(--accent);transform:scale(1.4)}
+
+/* Divider */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.3),transparent);margin:30px 0}
+
+/* Architecture box */
+.arch-box{background:var(--card);border:1px solid rgba(99,102,241,.15);border-radius:16px;padding:32px;margin-top:20px}
+.arch-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
+.arch-component{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:12px;padding:16px 20px;text-align:center;flex:1;min-width:200px}
+.arch-component.engine{background:rgba(6,182,212,.08);border-color:rgba(6,182,212,.2)}
+.arch-component .comp-label{font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+.arch-component.engine .comp-label{color:var(--accent3)}
+.arch-component .comp-name{font-weight:700;font-size:1rem;margin-top:4px}
+.arch-component .comp-desc{font-size:.82rem;color:var(--muted);margin-top:4px}
+.arch-arrow-down{text-align:center;font-size:1.5rem;color:var(--accent);margin:8px 0}
+
+@media(max-width:700px){
+  .slide{padding:40px 20px}
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+  .cards-2,.cards-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"></nav>
+
+<!-- Slide 1: Title -->
+<section class="slide title-slide" id="s1">
+<div class="slide-inner">
+  <h1>AI 产品经理系统</h1>
+  <p class="subtitle">自然语言驱动的智能软件工程工作流管理平台</p>
+  <div class="badge-row">
+    <span class="badge">🧠 三角色 AI 评审</span>
+    <span class="badge cyan">🔒 本地安全执行</span>
+    <span class="badge green">⚡ 智能任务路由</span>
+  </div>
+</div>
+</section>
+
+<!-- Slide 2: System Positioning -->
+<section class="slide" id="s2">
+<div class="slide-inner">
+  <h2>🎯 系统定位</h2>
+  <div class="cards cards-3">
+    <div class="card"><span class="card-icon">💬</span><h3>自然语言驱动</h3><p>用户无需编程，用自然语言描述需求，系统自动将想法转化为可执行的技术计划。</p></div>
+    <div class="card"><span class="card-icon">🤖</span><h3>多角色 AI 评审</h3><p>项目经理、技术评审员、裁判三个 AI 角色协同评审，确保需求的技术可行性与安全性。</p></div>
+    <div class="card"><span class="card-icon">🛡️</span><h3>保守安全策略</h3><p>完全本地运行，多层安全门控，危险操作自动拦截，高风险任务必须人工确认。</p></div>
+  </div>
+</div>
+</section>
+
+<!-- Slide 3: Architecture -->
+<section class="slide" id="s3">
+<div class="slide-inner">
+  <h2>🏗️ 系统架构</h2>
+  <div class="arch-box">
+    <div style="text-align:center;margin-bottom:16px"><span class="tag tag-blue">用户输入：自然语言需求 / 原始想法</span></div>
+    <div class="arch-arrow-down">⬇</div>
+    <div class="arch-row">
+      <div class="arch-component"><div class="comp-label">控制器</div><div class="comp-name">ai-agent-controller</div><div class="comp-desc">编排调度 · 任务分类 · 安全检查 · 交付报告</div></div>
+    </div>
+    <div class="arch-arrow-down">⬇ 调用评审 ⬆ 返回 Judge 报告</div>
+    <div class="arch-row">
+      <div class="arch-component engine"><div class="comp-label">评审引擎</div><div class="comp-name">ai-project-manager</div><div class="comp-desc">项目经理 → 技术评审 → 裁判（GPT-5.5）</div></div>
+    </div>
+    <div class="arch-arrow-down">⬇ 分类路由</div>
+    <div class="arch-row">
+      <div class="arch-component" style="background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.2)"><div class="comp-label" style="color:#86efac">低风险自动执行</div><div class="comp-name">Aider</div><div class="comp-desc">gpt-5.4-mini · 文档变更</div></div>
+      <div class="arch-component" style="background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2)"><div class="comp-label" style="color:#fcd34d">复杂任务交接</div><div class="comp-name">Codex</div><div class="comp-desc">GPT-5.5 · 人工审查后执行</div></div>
+      <div class="arch-component" style="background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.2)"><div class="comp-label" style="color:#fca5a5">只读审查</div><div class="comp-name">Claude Code</div><div class="comp-desc">风险分析 · 代码审查</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Slide 4: Three-Role Review -->
+<section class="slide" id="s4">
+<div class="slide-inner">
+  <h2>👥 三角色评审机制</h2>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">Role 1</div><div class="step-title">📋 项目经理</div><div class="step-desc">需求理解 · 技术方案<br>资源评估 · 风险预判</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">Role 2</div><div class="step-title">🔍 技术评审</div><div class="step-desc">可行性复核 · 依赖分析<br>风险识别 · 回滚计划</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="step-num">Role 3</div><div class="step-title">⚖️ 裁判</div><div class="step-desc">综合决策 · 结构化输出<br>任务分解 · 执行建议</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step" style="border-color:rgba(34,197,94,.3)"><div class="step-num" style="color:var(--success)">Output</div><div class="step-title">📄 Judge Report</div><div class="step-desc">分类 · 风险级别<br>执行器 · 子任务</div></div>
+  </div>
+  <div class="divider"></div>
+  <div class="cards cards-2" style="margin-top:20px">
+    <div class="card"><h3>📤 评审产物</h3><ul><li>00_user_requirement.md — 原始需求</li><li>01_project_manager.md — PM分析</li><li>02_technical_reviewer.md — 技术评审</li><li>03_judge.md — 最终裁决</li></ul></div>
+    <div class="card"><h3>🧩 裁判结构化输出</h3><ul><li>FINAL_STATUS — 执行状态</li><li>RISK_LEVEL — 风险等级</li><li>ALLOWED_ACTIONS — 允许操作</li><li>TASK_DECOMPOSITION — 子任务分解</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- Slide 5: Workflow Modes -->
+<section class="slide" id="s5">
+<div class="slide-inner">
+  <h2>🔄 四种运行模式</h2>
+  <div class="cards cards-2">
+    <div class="card"><span class="card-icon">📝</span><h3>评审模式 (Review)</h3><p>完整三角色评审，不自动执行。</p><p style="margin-top:8px;font-family:monospace;font-size:.85rem;color:var(--accent)">./agent.sh "需求描述"</p></div>
+    <div class="card"><span class="card-icon">💡</span><h3>咨询模式 (Consult)</h3><p>原始想法 → 结构化需求包 → 用户确认后进入评审。</p><p style="margin-top:8px;font-family:monospace;font-size:.85rem;color:var(--accent)">./agent.sh --consult "原始想法"</p></div>
+    <div class="card"><span class="card-icon">⚡</span><h3>轻量模式 (Light)</h3><p>跳过完整评审，使用本地确定性规则，仅限低风险文档。</p><p style="margin-top:8px;font-family:monospace;font-size:.85rem;color:var(--accent)">./agent.sh --light "文档修改"</p></div>
+    <div class="card"><span class="card-icon">🚀</span><h3>执行模式 (Execute)</h3><p>评审后自动调用 Aider 执行低风险任务。</p><p style="margin-top:8px;font-family:monospace;font-size:.85rem;color:var(--accent)">./agent.sh --execute "低风险需求"</p></div>
+  </div>
+</div>
+</section>
+
+<!-- Slide 6: Safety -->
+<section class="slide" id="s6">
+<div class="slide-inner">
+  <h2>🛡️ 安全边界与分类</h2>
+  <div class="cards cards-2">
+    <div class="card">
+      <h3>🚫 安全禁区</h3>
+      <table class="styled-table">
+        <tr><td>真实交易 / 券商</td><td><span class="tag tag-red">禁止</span></td></tr>
+        <tr><td>部署 / 生产环境</td><td><span class="tag tag-red">禁止</span></td></tr>
+        <tr><td>.env / API密钥修改</td><td><span class="tag tag-red">禁止</span></td></tr>
+        <tr><td>破坏性命令 / 删除</td><td><span class="tag tag-red">禁止</span></td></tr>
+        <tr><td>自动 Codex 执行</td><td><span class="tag tag-red">禁止</span></td></tr>
+        <tr><td>外部网络连接</td><td><span class="tag tag-red">禁止</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>📊 任务分类等级</h3>
+      <table class="styled-table">
+        <tr><td>ready_for_aider</td><td><span class="tag tag-green">自动执行</span></td></tr>
+        <tr><td>ready_for_codex</td><td><span class="tag tag-yellow">生成交接</span></td></tr>
+        <tr><td>review_only</td><td><span class="tag tag-blue">仅评审</span></td></tr>
+        <tr><td>blocked</td><td><span class="tag tag-red">安全拦截</span></td></tr>
+      </table>
+      <p style="margin-top:14px;font-size:.85rem">支持中英双语硬危险短语检测，自动拦截包含"真实交易""部署""删除"等关键词的请求。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Slide 7: Entry Points -->
+<section class="slide" id="s7">
+<div class="slide-inner">
+  <h2>🖥️ 三种接入方式</h2>
+  <div class="cards cards-3">
+    <div class="card"><span class="card-icon">⌨️</span><h3>命令行 CLI</h3><p>通过 <code>agent.sh</code> 直接提交需求，支持各种模式参数组合。</p><ul style="margin-top:10px"><li>最灵活的控制方式</li><li>支持管道输入</li><li>完整参数控制</li></ul></div>
+    <div class="card"><span class="card-icon">🌐</span><h3>本地 HTTP API</h3><p>通过 <code>127.0.0.1:8787</code> 提供 RESTful 接口。</p><ul style="margin-top:10px"><li>POST /local-task</li><li>POST /local-requirement-package</li><li>POST /local-confirm-package</li><li>GET /local-results</li></ul></div>
+    <div class="card"><span class="card-icon">🖱️</span><h3>浏览器界面</h3><p>通过 <code>local_entry.html</code> 提供可视化操作。</p><ul style="margin-top:10px"><li>需求包生成+确认</li><li>直接评审提交</li><li>历史结果刷新</li><li>命令回退生成</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- Slide 8: Health Check -->
+<section class="slide" id="s8">
+<div class="slide-inner">
+  <h2>✅ 系统运行状态</h2>
+  <div class="status-grid">
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">controller.py 语法编译通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">webhook_server.py 语法编译通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">review.py 语法编译通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">main.py 语法编译通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">agent.sh / run_review.sh 语法通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">所有辅助脚本语法通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">Consult 模式功能测试通过</span></div>
+    <div class="status-item"><span class="status-check">✅</span><span class="status-label">目录移动后路径已修复</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="card" style="margin-top:20px;border-color:rgba(34,197,94,.2)">
+    <h3>🔧 已修复的路径问题</h3>
+    <ul>
+      <li><code>controller.py</code> — TARGET_PROJECT_PATHS 改为相对路径解析</li>
+      <li><code>status_all.sh</code> — 仓库路径更新为 AI产品经理系统/ 前缀</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- Slide 9: Roadmap -->
+<section class="slide" id="s9">
+<div class="slide-inner">
+  <h2>🗺️ 未来路线图</h2>
+  <div class="cards cards-2">
+    <div class="card"><span class="card-icon">🔜</span><h3>近期目标</h3><ul><li>自然语言入口优化</li><li>浏览器直接提交 + 结果展示</li><li>controller.py 模块化拆分</li><li>Judge 结构化输出优化</li></ul></div>
+    <div class="card"><span class="card-icon">🔮</span><h3>远期愿景</h3><ul><li>Telegram / 飞书 IM 集成</li><li>Hermes 自然语言入口</li><li>动态模型路由</li><li>多项目管理</li></ul></div>
+  </div>
+  <div class="divider"></div>
+  <div style="text-align:center;margin-top:30px">
+    <h3 style="font-size:1.5rem;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">想法 → 需求包 → 评审 → 执行 → 交付</h3>
+    <p style="color:var(--muted);margin-top:12px;font-size:1.1rem">让 AI 成为你的产品经理，安全、高效地将想法变为现实</p>
+  </div>
+</div>
+</section>
+
+<script>
+// Build navigation dots
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('nav');
+slides.forEach((s, i) => {
+  const a = document.createElement('a');
+  a.href = '#' + s.id;
+  a.title = 'Slide ' + (i + 1);
+  nav.appendChild(a);
+});
+
+// Highlight active dot on scroll
+const dots = nav.querySelectorAll('a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      dots.forEach(d => d.classList.remove('active'));
+      const idx = Array.from(slides).indexOf(e.target);
+      if (dots[idx]) dots[idx].classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+slides.forEach(s => observer.observe(s));
+
+// Animate cards on scroll
+const cardObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.card,.flow-step,.status-item,.arch-component').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  cardObserver.observe(el);
+});
+</script>
+</body>
+</html>

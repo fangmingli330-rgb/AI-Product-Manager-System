@@ -1,0 +1,6 @@
+[submodule "ai-agent-controller"]
+	path = ai-agent-controller
+	url = https://github.com/fangmingli330-rgb/ai-agent-controller.git
+[submodule "ai-project-manager"]
+	path = ai-project-manager
+	url = https://github.com/fangmingli330-rgb/ai-project-manager.git
